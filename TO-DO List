@@ -4,6 +4,7 @@ Data Reader
 Gravity Maps
 - Validate Results
 - Change excel output from colongitude to longitude
+- Use Equal Earth Projection (& plotly?)
 
 LSQR Analysis
 - Remove Option 3 (Difference Between Two Dates)

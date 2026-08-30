@@ -27,3 +27,4 @@ This repository contains GRACE and GRACE-FO satellite data alongside Python scri
 Install dependencies via:
 ```bash
 pip install -r requirements.txt
+python -m pip install -r requirements.txt
