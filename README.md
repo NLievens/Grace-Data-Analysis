@@ -26,6 +26,7 @@ procedures, including:
 
 **Baseline gravity field:**
 ![Baseline gravity field heatmap](assets/Baseline_Gravity_Plot.png)
+> **Note:** J2/C20 is excluded
 
 **Equivalent water height / mass change (Greenland):**
 To Be Implemented
