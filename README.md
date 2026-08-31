@@ -57,7 +57,7 @@ grace-analysis/
 ├── configs/                       # one .toml per run/procedure
 │   ├── gravity_maps
 │   │   ├── baseline.toml
-│   │   ├── single_date.toml
+│   │   ├── single_data_file.toml
 │   │   └── double_date.toml
 │   └── ewh
 │       ├── TO BE IMPLEMENTED
