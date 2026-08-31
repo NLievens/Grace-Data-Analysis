@@ -25,7 +25,7 @@ procedures, including:
 ## Example Output
 
 **Baseline gravity field:**
-![Baseline gravity field heatmap](assets/Gravity Plot Baseline.png)
+![Baseline gravity field heatmap](assets/Baseline_Gravity_Plot.png)
 
 **Equivalent water height / mass change (Greenland):**
 ![EWH mass change plot](assets/ewh_greenland.png)

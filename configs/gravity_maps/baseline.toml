@@ -16,8 +16,8 @@ output_dir = "output/gravity_maps"
 # -----------------------------------------------------
 
 [params.grid]
-lat_precis = 720
-lon_precis = 1440
+lat_precis = 180
+lon_precis = 360
 
 lat_range = [-90.0, 90.0]       # In Degrees
 lon_range = [-180.0, 180.0]     # In Degrees
@@ -26,4 +26,4 @@ lon_range = [-180.0, 180.0]     # In Degrees
 include_c20 = false
 
 [params.export]
-save_xlsx = true
+save_xlsx = false
