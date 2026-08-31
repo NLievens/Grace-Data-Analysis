@@ -2,7 +2,7 @@
 data/
 output/
 
-# Keep assets/ tracked (example images for README) even though it sits alongside data/output
+# Keep assets/ tracked (example images for README)
 !assets/
 
 # Python
