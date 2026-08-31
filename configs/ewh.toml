@@ -1,0 +1,24 @@
+# Config for: ewh (equivalent water height) procedure
+# Run with: python main.py --config configs/ewh.toml
+
+[procedure]
+name = "ewh"
+
+[run]
+log_level = "INFO"
+
+[io]
+input_dir = "data/rl06_gsm"
+output_dir = "output/ewh"
+
+[params]
+max_degree = 60
+love_numbers = "PREM"
+
+[params.filter]
+type = "gaussian"
+radius_km = 300
+
+[params.period]
+start_month = "2003-01"
+end_month = "2016-12"

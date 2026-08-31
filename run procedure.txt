@@ -1,0 +1,3 @@
+myenv\Scripts\activate.bat
+python main.py --config configs/gravity_maps/baseline.toml
+

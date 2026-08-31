@@ -1,0 +1,32 @@
+# Data and generated output (not tracked - see README for download instructions)
+data/
+output/
+
+# Keep assets/ tracked (example images for README) even though it sits alongside data/output
+!assets/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/

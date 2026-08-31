@@ -1,0 +1,29 @@
+# Config for: baseline_gravity_map procedure
+# Run with: python main.py --config configs/gravity_maps/baseline.toml
+
+[procedure]
+name = "baseline_gravity_map"          # must match a name registered in registry.py
+
+[run]
+log_level = "INFO"            # DEBUG | INFO | WARNING | ERROR
+
+[io]
+input_dir = "data/rl06_gsm"   # directory containing Stokes coefficient files
+output_dir = "output/gravity_maps"
+
+# -----------------------------------------------------
+# Define Parameters
+# -----------------------------------------------------
+
+[params.grid]
+lat_precis = 720
+lon_precis = 1440
+
+lat_range = [-90.0, 90.0]       # In Degrees
+lon_range = [-180.0, 180.0]     # In Degrees
+
+[params.coefficients]
+include_c20 = false
+
+[params.export]
+save_xlsx = true
