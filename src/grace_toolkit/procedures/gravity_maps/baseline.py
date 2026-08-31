@@ -105,7 +105,7 @@ class BaselineGravityMapProcedure(Procedure):
         # -----------------------------------------------------
 
         # Read GRACE(-FO) Data
-        data_year_arr, date_year_arr, data_lib, sorted_date_lst = stokes_coefficients(input_dir)
+        data_year_arr, date_year_arr, data_lib, sorted_date_lst, year_range = stokes_coefficients(input_dir)
 
         # Extract Data
         data_dict = {entry['date']: entry['data_array'] for entry in data_lib}
@@ -256,7 +256,7 @@ class BaselineGravityMapProcedure(Procedure):
         logger.info("Rendering & Exporting Gravity Map...")
 
         # Define Gravity Map Title
-        plot_title = "Baseline Gravity"
+        plot_title = f"Baseline Gravity -- {year_range[0]} to {year_range[1]}"
         file_name = "Gravity Plot Baseline.png"
 
         # Render & Export Equal Earth Gravity Map

@@ -143,7 +143,7 @@ def stokes_coefficients(folder_path):
     # Transform To Array
     date_year_arr = np.array(date_year_lst)
 
-    return data_year_arr, date_year_arr, data_lib, sorted_date_lst
+    return data_year_arr, date_year_arr, data_lib, sorted_date_lst, (min_year, max_year)
 
 
 

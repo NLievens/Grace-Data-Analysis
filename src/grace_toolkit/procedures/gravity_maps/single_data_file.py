@@ -115,7 +115,7 @@ class SingleDataFileGravityMapProcedure(Procedure):
         # -----------------------------------------------------
 
         # Read GRACE(-FO) Data
-        data_year_arr, date_year_arr, data_lib, sorted_date_lst = stokes_coefficients(input_dir)
+        data_year_arr, date_year_arr, data_lib, sorted_date_lst, year_range = stokes_coefficients(input_dir)
 
         # Recover Data Selected By User From Config (Year & Date)
         try:
@@ -268,8 +268,6 @@ class SingleDataFileGravityMapProcedure(Procedure):
         # -----------------------------------------------------
         # 7. Render & Export Equal Earth Gravity Map
         # -----------------------------------------------------
-
-        # TODO Update date rendering
         
         # Output Progress Update
         logger.info("Rendering & Exporting Gravity Map...")
