@@ -40,8 +40,8 @@ pip install -r requirements.txt
 
 ### Get the data
 
-Raw and parsed GRACE/GRACE-FO datasets are not tracked in this repository (too large for git).
-Download them from the **[Releases page](https://github.com/NLievens/Grace-Data-Analysis/releases/tag/GRACE(-FO)_Data_V)** and extract into the `data/` folder.
+The parsed GRACE/GRACE-FO dataset are not tracked in this repository (too large for git).
+Download them from the **[GRACE(-FO) Release Page](https://github.com/NLievens/Grace-Data-Analysis/releases/tag/GRACE(-FO)_Data_V1)** and extract into the `data/` folder.
 
 ### Usage
 
