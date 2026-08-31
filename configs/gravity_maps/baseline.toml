@@ -8,7 +8,7 @@ name = "baseline_gravity_map"          # must match a name registered in registr
 log_level = "INFO"            # DEBUG | INFO | WARNING | ERROR
 
 [io]
-input_dir = "data/rl06_gsm"   # directory containing Stokes coefficient files
+input_dir = "data"   # directory containing Stokes coefficient files
 output_dir = "output/gravity_maps"
 
 # -----------------------------------------------------
