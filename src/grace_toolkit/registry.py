@@ -41,10 +41,9 @@ def get_procedure(name: str) -> Type:
 
 
 # Import Procedure Modules (@register decorators run and populate the registry)
-# Add new procedures to this list!
-from grace_toolkit.procedures.gravity_maps import baseline  # noqa: E402,F401
-from grace_toolkit.procedures.gravity_maps import single_data_file  # noqa: E402,F401
-from grace_toolkit.procedures.gravity_maps import double_data_file  # noqa: E402,F401
+from grace_toolkit.procedures.gravity_maps import baseline              # noqa: E402,F401
+from grace_toolkit.procedures.gravity_maps import single_data_file      # noqa: E402,F401
+from grace_toolkit.procedures.gravity_maps import double_data_file      # noqa: E402,F401
 
-
+from grace_toolkit.procedures.filters import double_data_filter         # noqa: E402,F401
 

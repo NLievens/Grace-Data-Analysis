@@ -1,5 +1,4 @@
 # External Imports
-import hashlib
 import os
 import tqdm
 import logging

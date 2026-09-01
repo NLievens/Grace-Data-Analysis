@@ -1,0 +1,42 @@
+# Config for: double_data_filter procedure
+# Run with: python main.py --config configs/filters/double_data_filter.toml
+
+[procedure]
+name = "double_data_filter"          # must match a name registered in registry.py
+
+[run]
+log_level = "INFO"            # DEBUG | INFO | WARNING | ERROR
+
+[io]
+input_dir = "data"   # directory containing Stokes coefficient files
+output_dir = "output/filters"
+
+# -----------------------------------------------------
+# Define Parameters
+# -----------------------------------------------------
+
+[params.time]
+data_file_1 = "01092005_01102005"   # "DDMMYYYY_DDMMYYYY"
+data_file_2 = "01102005_01112005"   # "DDMMYYYY_DDMMYYYY"
+
+[params.grid]
+lat_precis = 180
+lon_precis = 360
+
+lat_range = [-90.0, 90.0]       # In Degrees
+lon_range = [-180.0, 180.0]     # In Degrees
+
+[params.gaussianfilter]
+state = true
+smoothing_radius = 300          # [km] (Generally between 200 to 500 km)
+
+[params.destripingfilter]
+state = true
+window_width = 10               # Window width for the sliding polynomial fit
+min_order = 8                   # Minimal order at which to start filtering
+
+[params.coefficients]
+include_c20 = false
+
+[params.export]
+save_xlsx = false

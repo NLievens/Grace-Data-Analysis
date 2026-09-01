@@ -60,6 +60,8 @@ grace-analysis/
 │   │   ├── baseline.toml
 │   │   ├── single_data_file.toml
 │   │   └── double_data_file.toml
+│   ├── filters
+│   │   └── double_data_filter.toml
 │   └── ewh
 │       ├── TO BE IMPLEMENTED
 │       └── TO BE IMPLEMENTED
@@ -74,6 +76,8 @@ grace-analysis/
 │       │   ├── baseline.py
 │       │   ├── single_data_file.py
 │       │   └── double_data_file.py
+│       ├── filters
+│       │   └── double_data_filter.py
 │       └── ewh.py
 │           ├── TO BE IMPLEMENTED
 │           └── TO BE IMPLEMENTED
