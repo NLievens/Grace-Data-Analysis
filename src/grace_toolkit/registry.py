@@ -44,7 +44,7 @@ def get_procedure(name: str) -> Type:
 # Add new procedures to this list!
 from grace_toolkit.procedures.gravity_maps import baseline  # noqa: E402,F401
 from grace_toolkit.procedures.gravity_maps import single_data_file  # noqa: E402,F401
-
+from grace_toolkit.procedures.gravity_maps import double_data_file  # noqa: E402,F401
 
 
 

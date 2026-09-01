@@ -59,7 +59,7 @@ grace-analysis/
 │   ├── gravity_maps
 │   │   ├── baseline.toml
 │   │   ├── single_data_file.toml
-│   │   └── double_date.toml
+│   │   └── double_data_file.toml
 │   └── ewh
 │       ├── TO BE IMPLEMENTED
 │       └── TO BE IMPLEMENTED
@@ -72,8 +72,8 @@ grace-analysis/
 │       ├── render.py              # rendering functions for plots
 │       ├── gravity_maps
 │       │   ├── baseline.py
-│       │   ├── single_date.py
-│       │   └── double_date.py
+│       │   ├── single_data_file.py
+│       │   └── double_data_file.py
 │       └── ewh.py
 │           ├── TO BE IMPLEMENTED
 │           └── TO BE IMPLEMENTED

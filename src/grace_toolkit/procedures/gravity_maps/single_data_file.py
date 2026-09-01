@@ -106,7 +106,7 @@ class SingleDataFileGravityMapProcedure(Procedure):
         logger.info("  Latitude Range      ➜  %.2f° to %.2f°", lat_min, lat_max)
         logger.info("  Longitude Range     ➜  %.2f° to %.2f°", lon_min, lon_max)
         logger.info("  C20 Coefficient     ➜  %s", "Included" if include_c20 else "Excluded")
-        logger.info("  Excel Output        ➜  %s", "Baseline Gravity Field.xlsx" if save_xlsx else "None")
+        logger.info("  Excel Output        ➜  %s", "Single Data File Gravity Field.xlsx" if save_xlsx else "None")
         print("")
 
         
@@ -221,7 +221,7 @@ class SingleDataFileGravityMapProcedure(Procedure):
         earth_grid_acc *= 1e3
 
         # Output Progress Update
-        logger.info("Analysis Dates -- Processed")
+        logger.info("Analysis Coordinates -- Processed")
 
         
         # -----------------------------------------------------
