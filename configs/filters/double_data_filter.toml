@@ -1,8 +1,8 @@
-# Config for: double_data_filter procedure
+# Config for: double_data_filter_gravity_map procedure
 # Run with: python main.py --config configs/filters/double_data_filter.toml
 
 [procedure]
-name = "double_data_filter"          # must match a name registered in registry.py
+name = "double_data_filter_gravity_map"          # must match a name registered in registry.py
 
 [run]
 log_level = "INFO"            # DEBUG | INFO | WARNING | ERROR

@@ -35,7 +35,7 @@ def render_single_equal_earth(output_dir, file_name, plot_title, earth_grid_acc,
     mesh = ax.pcolormesh(
         lons, lats, earth_grid_acc,
         transform=ccrs.PlateCarree(),
-        cmap="RdBu_r",
+        cmap="jet",      # RdBu_r
         shading="auto",
     )
 
