@@ -16,8 +16,8 @@ output_dir = "output/filters"
 # -----------------------------------------------------
 
 [params.time]
-data_file_1 = "01092005_01102005"   # "DDMMYYYY_DDMMYYYY"
-data_file_2 = "01102005_01112005"   # "DDMMYYYY_DDMMYYYY"
+data_file_1 = "04042002_01052002"   # "DDMMYYYY_DDMMYYYY"
+data_file_2 = "02052017_23052017"   # "DDMMYYYY_DDMMYYYY"
 
 [params.grid]
 lat_precis = 180

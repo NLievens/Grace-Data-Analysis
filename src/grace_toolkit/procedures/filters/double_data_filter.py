@@ -132,6 +132,8 @@ class DoubleDataFilterGravityMapProcedure(Procedure):
         logger.info("  Excel Output        ➜  %s", f"Double Data File Gravity Field - {data_file_1}.xlsx" if save_xlsx else "None")
         print("")
 
+        # TODO Add filter parameters if activated
+
 
         # -----------------------------------------------------
         # 2. Load Stokes Coefficients (Clm, Slm)
@@ -210,108 +212,81 @@ class DoubleDataFilterGravityMapProcedure(Procedure):
 
 
         # -----------------------------------------------------
-        # 5. Determine Change & Apply Filters
+        # 5. Apply Filters And Determine Change
         # -----------------------------------------------------
 
         # Extract Stokes Coefficients
         trimmed_data_1 = data_array_1[2:, :, :-2]
         C_1, S_1 = trimmed_data_1[:, :, 0], trimmed_data_1[:, :, 1]
 
-        trimmed_data_1 = data_array_1[2:, :, :-2]
-        C_1, S_1 = trimmed_data_1[:, :, 0], trimmed_data_1[:, :, 1]
-
-        # TODO Filter coefficients, then subtract, then process through Legendre
-
-        # Define Change In Gravitational Field
-        delta_earth_grid_acc = earth_grid_acc_2 - earth_grid_acc_1
-
-
-
-
-
-
-
-
-
-
-        # -----------------------------------------------------
-        # 5.1 Perform Calculations For Data File 1
-        # -----------------------------------------------------
-        
-        # Initialise Data Lists
-        earth_grid_pot_1 = np.zeros((lat_precis, lon_precis))
-        earth_grid_acc_1 = np.zeros((lat_precis, lon_precis))
-        
-        # Pre-Run Sum To Save Memory
-        n_plus_1 = n + 1
-
-        # Extract Stokes Coefficients
-        trimmed_data_1 = data_array_1[2:, :, :-2]
-        C_1, S_1 = trimmed_data_1[:, :, 0], trimmed_data_1[:, :, 1]
-        weighted_lpmv_1 = weighted_lpmv.copy()
-
-        # Run Over All Coordinates
-        for j in tqdm.tqdm(range(lat_precis), desc="Processing Coordinates [1]", leave=False):
-            L_j = weighted_lpmv_1[j]
-                
-            # Weighted coefficients summed over degree n
-            C_sum = np.sum(C_1 * L_j, axis=0)      # Vector length 97
-            S_sum = np.sum(S_1 * L_j, axis=0)      # Vector length 97
-            C_sum_a = np.sum(C_1 * L_j * n_plus_1, axis=0)
-            S_sum_a = np.sum(S_1 * L_j * n_plus_1, axis=0)
-        
-            # Dot product for all longitudes at once
-            pot_row = (cos_m_phi @ C_sum) + (sin_m_phi @ S_sum)
-            acc_row = (cos_m_phi @ C_sum_a) + (sin_m_phi @ S_sum_a)
-        
-            earth_grid_pot_1[j, :] += (mu / Re) * pot_row + (mu / r)
-            earth_grid_acc_1[j, :] += (mu / (Re * r)) * acc_row + (mu / (r**2))
-            
-        # Convert Acceleration Data From km/s2 To m/s2
-        earth_grid_acc_1 *= 1e3
-
-        # Output Progress Update
-        logger.info("Analysis Coordinates -- Data File 1 -- Processed")
-
-
-        # -----------------------------------------------------
-        # 5.2 Perform Calculations For Data File 2
-        # -----------------------------------------------------
-                
-        # Initialise Data Lists
-        earth_grid_pot_2 = np.zeros((lat_precis, lon_precis))
-        earth_grid_acc_2 = np.zeros((lat_precis, lon_precis))
-                
-        # Pre-Run Sum To Save Memory
-        n_plus_1 = n + 1
-        
-        # Extract Stokes Coefficients
         trimmed_data_2 = data_array_2[2:, :, :-2]
         C_2, S_2 = trimmed_data_2[:, :, 0], trimmed_data_2[:, :, 1]
-        weighted_lpmv_2 = weighted_lpmv.copy()
+
+        # Apply Requested Filters
+        if state_gaussian and state_destriping:
+            C_1_destriped, S_1_destriped = correlated_error_filter(C_1, S_1, w=window_width, min_order=min_order)
+            C_2_destriped, S_2_destriped = correlated_error_filter(C_2, S_2, w=window_width, min_order=min_order)
+
+            C_1_filtered, S_1_filtered = gaussian_filter(C_1_destriped, S_1_destriped, smoothing_radius=smoothing_radius)
+            C_2_filtered, S_2_filtered = gaussian_filter(C_2_destriped, S_2_destriped, smoothing_radius=smoothing_radius)
+
+        elif state_gaussian and not state_destriping:
+            C_1_filtered, S_1_filtered = gaussian_filter(C_1, S_1, smoothing_radius=smoothing_radius)
+            C_2_filtered, S_2_filtered = gaussian_filter(C_2, S_2, smoothing_radius=smoothing_radius)
+
+        elif state_destriping and not state_gaussian:
+            C_1_filtered, S_1_filtered = correlated_error_filter(C_1, S_1, w=window_width, min_order=min_order)
+            C_2_filtered, S_2_filtered = correlated_error_filter(C_2, S_2, w=window_width, min_order=min_order)
+
+        # Define Change In Gravitational Field
+        if state_gaussian or state_destriping:
+            delta_C = C_2_filtered - C_1_filtered
+            delta_S = S_2_filtered - S_1_filtered
+
+            # Print Progress Statement
+            logger.info("Data Filters -- Applied")
+
+        else:
+            delta_C = C_2 - C_1
+            delta_S = S_2 - S_1
+
         
+        # -----------------------------------------------------
+        # 6. Perform Calculations
+        # -----------------------------------------------------
+        
+        # Initialise Data Lists
+        earth_grid_pot = np.zeros((lat_precis, lon_precis))
+        earth_grid_acc = np.zeros((lat_precis, lon_precis))
+        
+        # Pre-Run Sum To Save Memory
+        n_plus_1 = n + 1
+
         # Run Over All Coordinates
-        for j in tqdm.tqdm(range(lat_precis), desc="Processing Coordinates [2]", leave=False):
-            L_j = weighted_lpmv_2[j]
-                        
-            # Weighted coefficients summed over degree n
-            C_sum = np.sum(C_2 * L_j, axis=0)      # Vector length 97
-            S_sum = np.sum(S_2 * L_j, axis=0)      # Vector length 97
-            C_sum_a = np.sum(C_2 * L_j * n_plus_1, axis=0)
-            S_sum_a = np.sum(S_2 * L_j * n_plus_1, axis=0)
+        for j in tqdm.tqdm(range(lat_precis), desc="Processing Coordinates", leave=False):
+            L_j = weighted_lpmv[j]
                 
+            # Weighted coefficients summed over degree n
+            C_sum = np.sum(delta_C * L_j, axis=0)      # Vector length 97
+            S_sum = np.sum(delta_S * L_j, axis=0)      # Vector length 97
+            C_sum_a = np.sum(delta_C * L_j * n_plus_1, axis=0)
+            S_sum_a = np.sum(delta_S * L_j * n_plus_1, axis=0)
+        
             # Dot product for all longitudes at once
             pot_row = (cos_m_phi @ C_sum) + (sin_m_phi @ S_sum)
             acc_row = (cos_m_phi @ C_sum_a) + (sin_m_phi @ S_sum_a)
-                
-            earth_grid_pot_2[j, :] += (mu / Re) * pot_row + (mu / r)
-            earth_grid_acc_2[j, :] += (mu / (Re * r)) * acc_row + (mu / (r**2))
-                    
-        # Convert Acceleration Data From km/s2 To m/s2
-        earth_grid_acc_2 *= 1e3
         
+            earth_grid_pot[j, :] += (mu / Re) * pot_row + (mu / r)
+            earth_grid_acc[j, :] += (mu / (Re * r)) * acc_row + (mu / (r**2))
+            
+        # Convert Acceleration Data From km/s2 To m/s2
+        earth_grid_acc *= 1e3
+
         # Output Progress Update
-        logger.info("Analysis Coordinates -- Data File 2 -- Processed")
+        logger.info("Analysis Coordinates -- Processed")
+
+
+        # TODO Add Excel Output + Remove Baseline, e.g. first degree?
 
 
 
@@ -331,7 +306,7 @@ class DoubleDataFilterGravityMapProcedure(Procedure):
         file_name = "Delta Gravity Plot " + data_file_1 + "_&_" + data_file_2 + ".png"
 
         # Render & Export Equal Earth Gravity Map
-        render_single_equal_earth(output_dir, file_name, plot_title, delta_earth_grid_acc, lat_range=self.grid.lat_range, lon_range=self.grid.lon_range, lat_precis=lat_precis, lon_precis=lon_precis)
+        render_single_equal_earth(output_dir, file_name, plot_title, earth_grid_acc, lat_range=self.grid.lat_range, lon_range=self.grid.lon_range, lat_precis=lat_precis, lon_precis=lon_precis, heatmap_style="jet")
 
         # Output Progress Update
         logger.info(f"Gravity Map Saved -- {plot_title}")

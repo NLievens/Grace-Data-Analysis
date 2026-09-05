@@ -6,7 +6,7 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 
 
-def render_single_equal_earth(output_dir, file_name, plot_title, earth_grid_acc, lat_range=(-90, 90), lon_range=(-180, 180), lat_precis=30, lon_precis=60):
+def render_single_equal_earth(output_dir, file_name, plot_title, earth_grid_acc, lat_range=(-90, 90), lon_range=(-180, 180), lat_precis=30, lon_precis=60, heatmap_style="RdBu_r"):
 
     # Define Coordinate Grid
     lats = np.linspace(lat_range[1], lat_range[0], lat_precis)
@@ -35,7 +35,7 @@ def render_single_equal_earth(output_dir, file_name, plot_title, earth_grid_acc,
     mesh = ax.pcolormesh(
         lons, lats, earth_grid_acc,
         transform=ccrs.PlateCarree(),
-        cmap="jet",      # RdBu_r
+        cmap=heatmap_style,
         shading="auto",
     )
 
