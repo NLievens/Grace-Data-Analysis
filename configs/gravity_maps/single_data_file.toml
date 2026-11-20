@@ -26,7 +26,7 @@ lat_range = [-90.0, 90.0]       # In Degrees
 lon_range = [-180.0, 180.0]     # In Degrees
 
 [params.coefficients]
-include_c20 = false
+include_c20 = True
 
 [params.export]
 save_xlsx = false
